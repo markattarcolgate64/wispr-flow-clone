@@ -1,4 +1,3 @@
-import asyncio
 import json
 
 from fastapi import APIRouter, Request, UploadFile, File
@@ -26,7 +25,6 @@ async def process_audio(request: Request, audio: UploadFile = File(...)):
             for i, word_info in enumerate(result.words or []):
                 word = word_info.word.lstrip() if i == 0 else word_info.word
                 yield sse_event("word", word)
-                await asyncio.sleep(0.02)
 
             yield sse_event("done", "")
 
